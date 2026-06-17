@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Kubus XII - Hani Nuraeni, S.Pd</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk ikon menarik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Konfigurasi MathJax sebelum memuat library -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <!-- MathJax untuk render LaTeX matematika yang presisi -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            overflow: hidden;
+        }
+
+        /* Memaksa Rasio Aspek 16:9 pada Layar Desktop Besar */
+        @media (min-width: 1024px) {
+            .ratio-16-9-container {
+                aspect-ratio: 16 / 9;
+                max-height: 95vh;
+                width: 100%;
+            }
+        }
+
+        /* Custom Scrollbar Premium untuk panel kiri */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.8);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 md:p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+
+    <!-- Container Utama dengan Rasio 16:9 -->
+    <div class="ratio-16-9-container w-full max-w-7xl bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row animate-fade-in">
+        
+        <!-- ================= SEPARUH KIRI: PANEL INTERAKTIF (Tujuan, Materi, Evaluasi, AI) ================= -->
+        <div class="w-full lg:w-1/2 flex flex-col h-full border-r border-slate-800">
+            
+            <!-- Header Panel / Identitas Guru & Sekolah -->
+            <div class="p-4 bg-gradient-to-r from-indigo-950 to-slate-900 border-b border-indigo-900/50 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                        <i class="fa-solid fa-cube text-xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xs font-bold text-indigo-400 tracking-wider uppercase">Media Pembelajaran Matematika</h1>
+                        <h2 class="text-base font-extrabold text-white leading-tight">Unsur-Unsur & Volume Kubus</h2>
+                    </div>
+                </div>
+                <!-- Badge Kelas XII Fase F -->
+                <span class="px-2.5 py-1 text-xs font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 rounded-full">
+                    Kelas XII (Fase F)
+                </span>
+            </div>
+
+            <!-- Identitas Penyusun (Hani Nuraeni, S.Pd) -->
+            <div class="px-4 py-2 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-user-tie text-indigo-400"></i>
+                    <span>Penyusun: <strong class="text-slate-200">Hani Nuraeni, S.Pd</strong></span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-school text-indigo-400"></i>
+                    <span class="text-slate-300">SMA Maarif Banyuresmi</span>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi Fitur -->
+            <div class="flex border-b border-slate-800 bg-slate-900/50 p-1 gap-1">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-indigo-400 bg-indigo-950/40 border border-indigo-900/40 transition-all duration-200">
+                    <i class="fa-solid fa-bullseye mr-1"></i> Tujuan
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-book-open mr-1"></i> Uraian Materi
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-circle-question mr-1"></i> 10 Soal Evaluasi
+                </button>
+                <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-amber-400 border border-transparent hover:border-amber-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ✨ Tanya AI
+                </button>
+            </div>
+
+            <!-- Konten Dinamis (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-900/30">
+                
+                <!-- KONTEN 1: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="space-y-4 tab-content">
+                    <div class="p-4 bg-indigo-950/20 rounded-xl border border-indigo-900/30">
+                        <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-compass mr-2"></i> Capaian Pembelajaran
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Di akhir Fase F, peserta didik dapat menentukan volume bangun ruang serta mengidentifikasi hubungan spasial antar unsur dalam geometri ruang (kubus) dengan benar dan kritis.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i> Tujuan Kegiatan Belajar:
+                        </h3>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                1
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik mampu menganalisis dan menyebutkan <strong>unsur-unsur kubus</strong> (titik sudut, rusuk, bidang/sisi, diagonal bidang, diagonal ruang, dan bidang diagonal) secara mandiri.
+                            </p>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                2
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik dapat merumuskan dan menghitung <strong>volume kubus</strong> secara akurat serta memecahkan masalah kontekstual yang berkaitan dengan kubus.
+                            </p>
+                        </div>
+
+                        <div class="flex items-start space-x-3 p-3 bg-slate-850 rounded-xl border border-slate-800">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                3
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-300">
+                                Peserta didik dapat mengembangkan kemampuan spasial geometri ruang melalui visualisasi interaktif **3D / Augmented Reality (AR)**.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Belajar -->
+                    <div class="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-200/90 text-xs">
+                        <h4 class="font-bold flex items-center mb-1"><i class="fa-solid fa-circle-info mr-1.5"></i> PETUNJUK BELAJAR</h4>
+                        Gunakan model interaktif di sisi kanan layar untuk memutar, memperbesar, dan membedah struktur kubus sambil mencocokkannya dengan uraian materi di tab selanjutnya atau berdiskusi dengan Asisten AI.
+                    </div>
+                </div>
+
+                <!-- KONTEN 2: URAIAN MATERI -->
+                <div id="content-materi" class="space-y-6 tab-content hidden">
+                    
+                    <!-- Pengantar Kubus -->
+                    <div class="border-l-4 border-indigo-500 pl-4 py-1">
+                        <h3 class="text-base font-bold text-white">Apa itu Kubus?</h3>
+                        <p class="text-xs md:text-sm text-slate-300 mt-1 leading-relaxed">
+                            Kubus adalah bangun ruang tiga dimensi yang dibatasi oleh enam bidang sisi berbentuk bujur sangkar (persegi) yang kongruen.
+                        </p>
+                    </div>
+
+                    <!-- Unsur-Unsur Kubus -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-shapes mr-2"></i> 1. Unsur-Unsur Kubus $ABCD.EFGH$
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Titik Sudut (8 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Pertemuan 3 rusuk. Contoh: $A, B, C, D, E, F, G, H$</p>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Rusuk (12 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Garis potong antar sisi. Semuanya berukuran sama panjang ($s$).</p>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Sisi / Bidang (6 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Sisi persegi kongruen: $ABCD, EFGH, ABFE, DCGH, BCGF, ADHE$.</p>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Diagonal Bidang (12 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Ruas garis penghubung dua titik sudut berhadapan di satu sisi. Panjang: $s\sqrt{2}$.</p>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Diagonal Ruang (4 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Garis penghubung titik sudut berhadapan dalam ruang kubus. Panjang: $s\sqrt{3}$.</p>
+                            </div>
+                            <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-800/80">
+                                <span class="text-xs font-bold text-indigo-300">Bidang Diagonal (6 Buah)</span>
+                                <p class="text-xs text-slate-400 mt-0.5">Bidang yang dibatasi dua rusuk sejajar dan dua diagonal bidang. Contoh: $ACGE$.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Volume Kubus -->
+                    <div class="space-y-3 p-4 bg-indigo-950/10 rounded-xl border border-indigo-900/30">
+                        <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-cube mr-2"></i> 2. Rumus Volume Kubus
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                            Volume adalah ukuran kapasitas ruang di dalam kubus. Dihitung dengan mengalikan tiga dimensi ukuran kubus (panjang $\times$ lebar $\times$ tinggi) yang semuanya sama dengan panjang rusuk ($s$).
+                        </p>
+                        
+                        <!-- Box Rumus LaTeX -->
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-indigo-500/20 my-2 text-center">
+                            <p class="text-slate-400 text-xs uppercase tracking-widest mb-1">Rumus Volume</p>
+                            <div class="text-lg md:text-2xl font-bold text-white">
+                                $$V = s \times s \times s = s^3$$
+                            </div>
+                            <p class="text-slate-400 text-xs mt-2">Dengan: $s$ = panjang rusuk kubus</p>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Soal -->
+                    <div class="p-4 bg-slate-950/40 rounded-xl border border-slate-800">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-2"><i class="fa-solid fa-graduation-cap"></i> Contoh Soal Mandiri</span>
+                        <p class="text-xs md:text-sm text-slate-300">
+                            Sebuah wadah air berbentuk kubus memiliki panjang rusuk $8\text{ cm}$. Berapakah volume wadah air tersebut?
+                        </p>
+                        <div class="mt-3 text-xs text-slate-400 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                            <strong class="text-slate-200 block mb-1">Penyelesaian:</strong>
+                            Diketahui: $s = 8\text{ cm}$<br>
+                            Ditanya: Volume ($V$)<br>
+                            Jawab:<br>
+                            $V = s^3 = 8^3 = 8 \times 8 \times 8 = 512\text{ cm}^3$.<br>
+                            Jadi, volume air yang dapat ditampung adalah <span class="text-emerald-400 font-semibold">$512\text{ cm}^3$</span>.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- KONTEN 3: EVALUASI PILIHAN GANDA (10 SOAL) -->
+                <div id="content-evaluasi" class="space-y-6 tab-content hidden">
+                    
+                    <!-- Panduan / Statistik Skor -->
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-indigo-400 uppercase">Evaluasi Pemahaman</h4>
+                            <p class="text-xs text-slate-400">Kerjakan 10 soal kuis pilihan ganda berikut.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Skor Saat Ini:</span>
+                            <span id="score-display" class="text-lg font-extrabold text-indigo-400">0 / 100</span>
+                        </div>
+                    </div>
+
+                    <!-- container Soal -->
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Soal akan di-generate menggunakan JS agar clean -->
+                    </div>
+
+                    <!-- Tombol Cek Hasil -->
+                    <div class="pt-2 text-center pb-6">
+                        <button onclick="calculateScore()" class="w-full py-3 px-6 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-600/20 transition-all duration-200">
+                            <i class="fa-solid fa-square-poll-vertical mr-2"></i> Kumpulkan & Cek Nilai Evaluasi
+                        </button>
+                    </div>
+
+                    <!-- Modal Hasil Nilai -->
+                    <div id="result-modal" class="hidden p-5 bg-indigo-950/50 border border-indigo-500/40 rounded-xl space-y-3 animate-fade-in">
+                        <div class="text-center">
+                            <span class="text-3xl">🎉</span>
+                            <h3 class="text-base font-bold text-white mt-1">Hasil Evaluasi Anda</h3>
+                            <p id="result-text" class="text-xs text-slate-300 mt-1"></p>
+                        </div>
+                        <div class="flex justify-center space-x-2 py-2">
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Benar</span>
+                                <span id="correct-count" class="text-lg font-bold text-emerald-400">0</span>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Salah</span>
+                                <span id="wrong-count" class="text-lg font-bold text-rose-400">0</span>
+                            </div>
+                            <div class="px-4 py-2 bg-slate-900 rounded-lg text-center">
+                                <span class="text-xs text-slate-400 block">Nilai Akhir</span>
+                                <span id="final-score" class="text-lg font-extrabold text-indigo-300">0</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-center text-indigo-300/70 italic">Periksa kembali pembahasan di bawah setiap opsi soal untuk pembelajaran mandiri.</p>
+                    </div>
+
+                </div>
+
+                <!-- KONTEN 4: INTEGRASI GEMINI API - TANYA AI -->
+                <div id="content-ai" class="space-y-4 tab-content hidden">
+                    <div class="p-4 bg-gradient-to-r from-amber-500/10 to-indigo-500/10 rounded-xl border border-amber-500/20">
+                        <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> ✨ Asisten Belajar AI Geometri
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Butuh bantuan memahami kubus? Tanyakan apa saja langsung kepada AI Tutor! AI dapat menjelaskan materi, membuat analogi visual, atau memberikan soal tantangan baru.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Cepat (Saran Prompt) -->
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Saran Topik Instan:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="askPresetPrompt('Jelaskan perbedaan mendasar antara diagonal bidang dan diagonal ruang pada kubus beserta contohnya.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>💡</span>
+                                <span>Perbedaan Diagonal Bidang & Ruang</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Buatkan sebuah soal tantangan matematika kontekstual tingkat tinggi (HOTS) tentang volume kubus, dan berikan petunjuk sebelum membeberkan jawaban penuh.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>🎯</span>
+                                <span>Minta Soal Tantangan HOTS Kubus</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Bagaimana cara membuktikan secara analitis rumus panjang diagonal ruang kubus s√3 menggunakan teorema Pythagoras bertingkat?')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>📐</span>
+                                <span>Pembuktian Rumus Diagonal Ruang</span>
+                            </button>
+                            <button onclick="askPresetPrompt('Berikan analogi objek kehidupan sehari-hari yang dapat menggambarkan konsep bidang diagonal pada ruang kelas.')" class="p-2.5 bg-slate-950/40 hover:bg-slate-950/90 text-left border border-slate-800 hover:border-amber-500/30 rounded-xl text-[11px] text-slate-300 transition-all flex items-start space-x-2">
+                                <span>🏢</span>
+                                <span>Analogi Bidang Diagonal di Sekitar Kita</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Input Chat Kustom -->
+                    <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-3 space-y-2">
+                        <textarea id="ai-user-input" rows="2" placeholder="Ketik pertanyaan kustommu di sini... (Contoh: Mengapa kubus memiliki 12 diagonal bidang?)" class="w-full bg-slate-900 border border-slate-800 focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 text-xs text-slate-200 rounded-lg p-2.5 outline-none resize-none custom-scrollbar"></textarea>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-slate-500 flex items-center">
+                                <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Didukung oleh Gemini AI
+                            </span>
+                            <button onclick="sendAiQuery()" id="ai-send-btn" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-lg shadow-lg shadow-amber-500/10 transition-all flex items-center space-x-1.5">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>✨ Kirim Pertanyaan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tampilan Response dari AI -->
+                    <div id="ai-response-box" class="hidden border border-slate-800 bg-slate-950/30 rounded-xl p-4 space-y-2 animate-fade-in">
+                        <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-200">AI Tutor Geometri</span>
+                            </div>
+                            <span class="text-[9px] text-amber-400/80 uppercase tracking-widest font-semibold flex items-center">
+                                <i class="fa-solid fa-check-double mr-1 animate-pulse"></i> Jawaban Siap
+                            </span>
+                        </div>
+                        <!-- Tempat teks AI dimasukkan -->
+                        <div id="ai-text-output" class="text-xs text-slate-300 leading-relaxed space-y-2 custom-scrollbar max-h-96 overflow-y-auto pr-1">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Loading state indicator -->
+                    <div id="ai-loading" class="hidden p-8 flex flex-col items-center justify-center space-y-3 bg-slate-950/20 rounded-xl border border-dashed border-slate-800">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 rounded-full border-2 border-amber-500/20"></div>
+                            <div class="absolute inset-0 rounded-full border-2 border-t-amber-500 animate-spin"></div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-amber-300">✨ Gemini sedang menyusun jawaban terbaik...</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Merumuskan penjelasan & merender visualisasi matematika...</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert -->
+                    <div id="ai-error" class="hidden p-4 bg-rose-500/10 border border-rose-500/20 text-rose-300 rounded-xl text-xs flex items-start space-x-3">
+                        <i class="fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0"></i>
+                        <div>
+                            <strong class="block mb-0.5 font-bold">Koneksi Gagal</strong>
+                            <span id="ai-error-message">Terjadi kesalahan saat menghubungi server AI. Pastikan Anda terhubung ke internet dan coba lagi beberapa saat lagi.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= SEPARUH KANAN: SIMULASI 3D / AR KUBUS (FULL HEIGHT IFRAME) ================= -->
+        <div class="w-full lg:w-1/2 h-64 lg:h-full relative bg-slate-950 flex flex-col justify-between">
+            
+            <!-- Header Label Area 3D -->
+            <div class="absolute top-3 left-3 z-10 bg-slate-900/80 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-lg flex items-center space-x-2 shadow-lg pointer-events-none">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-[11px] font-bold text-slate-200 tracking-wide uppercase flex items-center">
+                    <i class="fa-solid fa-vr-cardboard mr-1.5 text-indigo-400"></i> Ruang Simulasi 3D & AR
+                </span>
+            </div>
+
+            <!-- Tombol Navigasi Alternatif Terintegrasi -->
+            <div class="absolute top-3 right-3 z-10 flex space-x-1.5">
+                <a href="https://asblr.com/IONO2H" target="_blank" class="bg-indigo-600/90 hover:bg-indigo-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center transition-all shadow-md">
+                    <i class="fa-solid fa-up-right-from-square mr-1"></i> Buka Fullscreen
+                </a>
+            </div>
+
+            <!-- Iframe Interaktif untuk Assemblr Edu -->
+            <div class="w-full h-full flex-1">
+                <iframe 
+                    id="assemblr-iframe"
+                    src="https://asblr.com/IONO2H" 
+                    class="w-full h-full border-0"
+                    allowfullscreen 
+                    allow="xr-spatial-tracking; autoplay; camera; microphone; vr"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Footer Area 3D -->
+            <div class="p-3 bg-slate-900/95 border-t border-slate-800/85 flex items-center justify-between text-[11px] text-slate-400">
+                <div class="flex items-center space-x-1.5">
+                    <i class="fa-solid fa-cube text-indigo-400"></i>
+                    <span>Tipe Model: <strong>Geometri Ruang (Kubus)</strong></span>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <span>Dipersembahkan oleh: <strong class="text-slate-300">SMA Maarif</strong></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script fungsionalitas media -->
+    <script>
+        // Data Soal Evaluasi (10 Soal Pilihan Ganda dengan 5 Opsi & Jawaban Benar)
+        const quizData = [
+            {
+                id: 1,
+                question: "Berapakah jumlah titik sudut pada sebuah kubus?",
+                options: ["4 buah", "6 buah", "8 buah", "12 buah", "16 buah"],
+                correct: 2, // indeks ke-2 (8 buah)
+                explanation: "Kubus memiliki 8 buah titik sudut yang merupakan pertemuan dari masing-masing tiga buah rusuk."
+            },
+            {
+                id: 2,
+                question: "Manakah di bawah ini yang merupakan rumus panjang diagonal bidang pada kubus dengan rusuk $s$?",
+                options: ["$s\\sqrt{2}$", "$s\\sqrt{3}$", "$s\\sqrt{5}$", "$2s$", "$s^2$"],
+                correct: 0, // indeks ke-0 (s√2)
+                explanation: "Menggunakan teorema Phytagoras pada sisi kubus: Diagonal Bidang = $\\sqrt{s^2 + s^2} = \\sqrt{2s^2} = s\\sqrt{2}$."
+            },
+            {
+                id: 3,
+                question: "Jika sebuah kubus memiliki panjang rusuk $10\\text{ cm}$, maka panjang diagonal ruang kubus tersebut adalah...",
+                options: ["$10\\text{ cm}$", "$10\\sqrt{2}\\text{ cm}$", "$10\\sqrt{3}\\text{ cm}$", "$20\\text{ cm}$", "$100\\text{ cm}$"],
+                correct: 2, // indeks ke-2 (10√3 cm)
+                explanation: "Panjang diagonal ruang kubus dirumuskan dengan $s\\sqrt{3}$. Dengan $s = 10$, maka panjangnya adalah $10\\sqrt{3}\\text{ cm}$."
+            },
+            {
+                id: 4,
+                question: "Berapakah jumlah bidang diagonal yang dimiliki oleh sebuah kubus?",
+                options: ["4 buah", "6 buah", "8 buah", "12 buah", "2 buah"],
+                correct: 1, // indeks ke-1 (6 buah)
+                explanation: "Kubus memiliki 6 buah bidang diagonal berbentuk persegi panjang yang kongruen (contohnya bidang ACGE)."
+            },
+            {
+                id: 5,
+                question: "Sebuah wadah berbentuk kubus dengan rusuk $5\\text{ cm}$. Berapakah volume air maksimal yang dapat ditampung wadah tersebut?",
+                options: ["$25\\text{ cm}^3$", "$75\\text{ cm}^3$", "$125\\text{ cm}^3$", "$150\\text{ cm}^3$", "$250\\text{ cm}^3$"],
+                correct: 2, // indeks ke-2 (125 cm³)
+                explanation: "$V = s^3 = 5 \\times 5 \\times 5 = 125\\text{ cm}^3$."
+            },
+            {
+                id: 6,
+                question: "Jika volume sebuah kubus adalah $343\\text{ cm}^3$, maka panjang rusuk kubus tersebut adalah...",
+                options: ["$5\\text{ cm}$", "$6\\text{ cm}$", "$7\\text{ cm}$", "$8\\text{ cm}$", "$9\\text{ cm}$"],
+                correct: 2, // indeks ke-2 (7 cm)
+                explanation: "Mencari rusuk dari Volume: $s = \\sqrt[3]{V} = \\sqrt[3]{343} = 7\\text{ cm}$."
+            },
+            {
+                id: 7,
+                question: "Sebuah kubus memiliki panjang diagonal ruang $6\\sqrt{3}\\text{ cm}$. Berapakah volume kubus tersebut?",
+                options: ["$36\\text{ cm}^3$", "$72\\text{ cm}^3$", "$108\\text{ cm}^3$", "$216\\text{ cm}^3$", "$144\\text{ cm}^3$"],
+                correct: 3, // indeks ke-3 (216 cm³)
+                explanation: "Diagonal ruang = $s\\sqrt{3} = 6\\sqrt{3}$, maka $s = 6\\text{ cm}$. Volume = $s^3 = 6^3 = 216\\text{ cm}^3$."
+            },
+            {
+                id: 8,
+                question: "Jumlah panjang seluruh rusuk sebuah kubus adalah $120\\text{ cm}$. Berapakah panjang masing-masing rusuk kubus tersebut?",
+                options: ["$5\\text{ cm}$", "$10\\text{ cm}$", "$12\\text{ cm}$", "$15\\text{ cm}$", "$20\\text{ cm}$"],
+                correct: 1, // indeks ke-1 (10 cm)
+                explanation: "Kubus memiliki 12 rusuk sama panjang. Jumlah rusuk = $12 \\times s = 120\\text{ cm}$. Maka, $s = 120 / 12 = 10\\text{ cm}$."
+            },
+            {
+                id: 9,
+                question: "Diberikan kubus $ABCD.EFGH$. Garis yang sejajar dengan rusuk $AB$ adalah...",
+                options: ["$CG$", "$EH$", "$EF$", "$AD$", "$DH$"],
+                correct: 2, // indeks ke-2 (EF)
+                explanation: "Rusuk-rusuk yang sejajar dengan $AB$ pada kubus adalah $CD, EF,$ dan $GH$."
+            },
+            {
+                id: 10,
+                question: "Bidang diagonal pada kubus berbentuk bangun datar...",
+                options: ["Persegi", "Persegi Panjang", "Segitiga Sama Sisi", "Jajargenjang", "Trapesium"],
+                correct: 1, // indeks ke-1 (Persegi Panjang)
+                explanation: "Bidang diagonal dibatasi oleh dua buah rusuk kubus (panjang $s$) dan dua buah diagonal bidang (panjang $s\\sqrt{2}$), sehingga membentuk bangun datar Persegi Panjang."
+            }
+        ];
+
+        // Navigasi Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Hapus style aktif dari semua tombol tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all duration-200";
+            });
+
+            // Tunjukkan konten aktif
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            // Tambahkan style aktif pada tombol terpilih
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (tabId === 'ai') {
+                activeBtn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-amber-400 bg-amber-500/10 border border-amber-500/30 transition-all duration-200";
+            } else {
+                activeBtn.className = "tab-btn flex-1 py-2.5 px-2 text-xs md:text-xs font-semibold rounded-lg text-indigo-400 bg-indigo-950/40 border border-indigo-900/40 transition-all duration-200";
+            }
+
+            // Trigger rendering LaTeX ulang jika masuk ke tab materi/evaluasi/ai
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Fungsi Membangun Soal Kuis ke HTML
+        function buildQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ""; // kosongkan
+
+            quizData.forEach((q, qIdx) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = "p-4 bg-slate-950/40 rounded-xl border border-slate-800 space-y-3";
+                
+                // Judul / Pertanyaan Soal
+                const title = document.createElement('p');
+                title.className = "text-xs md:text-sm font-semibold text-slate-200 leading-relaxed";
+                title.innerHTML = `<span class="text-indigo-400 font-bold mr-1">No. ${q.id}</span> ${q.question}`;
+                questionBox.appendChild(title);
+
+                // Opsi Jawaban (A-E)
+                const optionsList = document.createElement('div');
+                optionsList.className = "space-y-2 mt-2";
+                
+                const labels = ['A', 'B', 'C', 'D', 'E'];
+                
+                q.options.forEach((opt, optIdx) => {
+                    const labelWrap = document.createElement('label');
+                    labelWrap.className = "flex items-start space-x-3 p-2.5 bg-slate-900/50 hover:bg-indigo-950/20 border border-slate-800 rounded-lg cursor-pointer transition-colors duration-150";
+                    
+                    const radio = document.createElement('input');
+                    radio.type = "radio";
+                    radio.name = `question-${q.id}`;
+                    radio.value = optIdx;
+                    radio.className = "mt-0.5 text-indigo-600 focus:ring-indigo-500 bg-slate-800 border-slate-700";
+                    
+                    const optText = document.createElement('span');
+                    optText.className = "text-xs text-slate-300 leading-tight";
+                    optText.innerHTML = `<strong class="text-indigo-400 mr-1.5">${labels[optIdx]}.</strong> ${opt}`;
+                    
+                    labelWrap.appendChild(radio);
+                    labelWrap.appendChild(optText);
+                    optionsList.appendChild(labelWrap);
+                });
+
+                questionBox.appendChild(optionsList);
+
+                // Box Pembahasan / Feedback (Sembunyi secara default)
+                const feedbackBox = document.createElement('div');
+                feedbackBox.id = `feedback-${q.id}`;
+                feedbackBox.className = "hidden p-3 rounded-lg text-[11px] leading-relaxed";
+                questionBox.appendChild(feedbackBox);
+
+                container.appendChild(questionBox);
+            });
+
+            // Re-render LaTeX di dalam kuis baru
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Fungsi Kalkulasi Nilai Akhir
+        function calculateScore() {
+            let score = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            quizData.forEach((q) => {
+                const checkedRadio = document.querySelector(`input[name="question-${q.id}"]:checked`);
+                const feedback = document.getElementById(`feedback-${q.id}`);
+                
+                feedback.classList.remove('hidden', 'bg-emerald-950/30', 'border-emerald-800/40', 'text-emerald-300', 'bg-rose-950/30', 'border-rose-850/40', 'text-rose-300');
+                
+                if (checkedRadio) {
+                    const userAns = parseInt(checkedRadio.value);
+                    if (userAns === q.correct) {
+                        score += 10;
+                        correct++;
+                        feedback.classList.add('bg-emerald-950/30', 'border', 'border-emerald-800/40', 'text-emerald-300');
+                        feedback.innerHTML = `<strong class="flex items-center text-emerald-400 mb-1"><i class="fa-solid fa-circle-check mr-1.5"></i> Benar!</strong> ${q.explanation}`;
+                    } else {
+                        wrong++;
+                        feedback.classList.add('bg-rose-950/30', 'border', 'border-rose-850/40', 'text-rose-300');
+                        feedback.innerHTML = `<strong class="flex items-center text-rose-400 mb-1"><i class="fa-solid fa-circle-xmark mr-1.5"></i> Salah!</strong> Jawaban benar: <strong>${['A','B','C','D','E'][q.correct]}</strong>. ${q.explanation}`;
+                    }
+                } else {
+                    wrong++;
+                    feedback.classList.add('bg-rose-950/30', 'border', 'border-rose-850/40', 'text-rose-300');
+                    feedback.innerHTML = `<strong class="flex items-center text-rose-400 mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Belum Dijawab!</strong> Jawaban benar: <strong>${['A','B','C','D','E'][q.correct]}</strong>. ${q.explanation}`;
+                }
+            });
+
+            // Update Tampilan Skor Atas
+            document.getElementById('score-display').innerText = `${score} / 100`;
+
+            // Update Modal Detail Evaluasi
+            document.getElementById('correct-count').innerText = correct;
+            document.getElementById('wrong-count').innerText = wrong;
+            document.getElementById('final-score').innerText = score;
+            
+            let feedbackText = "";
+            if (score === 100) {
+                feedbackText = "Luar biasa sempurna! Anda telah memahami konsep unsur-unsur dan volume kubus secara utuh.";
+            } else if (score >= 70) {
+                feedbackText = "Kerja bagus! Anda sudah memahami sebagian besar materi dengan sangat baik.";
+            } else {
+                feedbackText = "Jangan menyerah. Pelajari kembali materi kubus melalui model 3D di sisi kanan dan ulangi evaluasi.";
+            }
+            document.getElementById('result-text').innerText = feedbackText;
+            
+            // Tampilkan Modal Hasil
+            document.getElementById('result-modal').classList.remove('hidden');
+
+            // Gulir otomatis kembali ke area kuis atas agar user sadar ada pembaruan
+            document.getElementById('content-evaluasi').scrollIntoView({ behavior: 'smooth' });
+
+            // Re-render LaTeX untuk rumus matematika dalam pembahasan
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // ================= GEMINI API INTEGRASI =================
+
+        // Fungsi Utama Hubungi Gemini dengan Exponential Backoff
+        async function callGeminiApi(promptText, systemInstruction) {
+            const apiKey = ""; // Disediakan oleh environment pada saat runtime
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [
+                    { parts: [{ text: promptText }] }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                }
+            };
+
+            let delay = 1000;
+            const maxRetries = 5;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (err) {
+                    // Sesuai instruksi: tidak mencatat kegagalan retry ke console
+                }
+                
+                // Exponential backoff delay
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Gagal terhubung dengan Gemini API setelah 5 percobaan. Silakan periksa koneksi atau coba lagi nanti.");
+        }
+
+        // Fungsi Memproses Chat Prompt Kustom
+        async function sendAiQuery() {
+            const userInputArea = document.getElementById('ai-user-input');
+            const query = userInputArea.value.trim();
+            if (!query) return;
+
+            executeAiQuery(query);
+            userInputArea.value = ""; // Bersihkan input
+        }
+
+        // Fungsi Memproses Tombol Pintas
+        function askPresetPrompt(presetPrompt) {
+            executeAiQuery(presetPrompt);
+        }
+
+        // Fungsi Eksekusi Utama Alur AI
+        async function executeAiQuery(userQuery) {
+            const loadingSec = document.getElementById('ai-loading');
+            const responseSec = document.getElementById('ai-response-box');
+            const outputTextDiv = document.getElementById('ai-text-output');
+            const errorSec = document.getElementById('ai-error');
+            const sendBtn = document.getElementById('ai-send-btn');
+
+            // Set Loading state
+            loadingSec.classList.remove('hidden');
+            responseSec.classList.add('hidden');
+            errorSec.classList.add('hidden');
+            sendBtn.disabled = true;
+
+            const systemPrompt = `
+                Anda adalah "✨ Asisten Belajar Geometri AI" yang cerdas, menyenangkan, inspiratif, dan ramah untuk siswa kelas XII SMA Maarif Banyuresmi.
+                Materi pembelajaran disiapkan oleh Ibu Hani Nuraeni, S.Pd.
+                
+                Aturan & Fokus Respon Anda:
+                1. Materi Anda HANYA terfokus pada: Unsur-unsur Kubus (titik sudut, rusuk, diagonal bidang, diagonal ruang, bidang diagonal) dan Volume Kubus.
+                2. Bantu siswa memahami konsep dengan visualisasi tekstual yang rapi, analogi dunia nyata, atau langkah penyelesaian matematika yang sistematis.
+                3. WAJIB menggunakan sintaks LaTeX agar MathJax dapat me-render rumus matematika dengan sempurna:
+                   - Gunakan \\( ... \\) untuk matematika dalam baris kalimat (inline). Contoh: \\( s = 8\\text{ cm} \\).
+                   - Gunakan $$ ... $$ untuk rumus di baris terpisah (display). Contoh: $$ V = s^3 = s \\times s \\times s $$
+                4. JANGAN gunakan unicode simbol matematika khusus (seperti akar, pangkat atas), selalu gunakan format LaTeX murni.
+                5. Selalu akhiri respon Anda dengan kalimat motivasi belajar, pesan semangat, atau kuis kecil yang interaktif demi menguji pemahaman siswa.
+                6. Jawablah menggunakan bahasa Indonesia yang santun namun tetap asyik khas remaja SMA Fase F.
+            `;
+
+            try {
+                const rawResponse = await callGeminiApi(userQuery, systemPrompt);
+                
+                // Format teks response dengan mengubah markdown tebal ke tag HTML agar lebih cantik
+                const formattedHtml = formatAiResponse(rawResponse);
+                
+                outputTextDiv.innerHTML = formattedHtml;
+                
+                // Tampilkan Response Area
+                loadingSec.classList.add('hidden');
+                responseSec.classList.remove('hidden');
+
+                // Render Ulang LaTeX menggunakan MathJax
+                if (typeof MathJax !== 'undefined') {
+                    MathJax.typesetPromise([outputTextDiv]);
+                }
+
+            } catch (error) {
+                loadingSec.classList.add('hidden');
+                document.getElementById('ai-error-message').innerText = error.message;
+                errorSec.classList.remove('hidden');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        // Helper untuk memformat teks markdown kasar dari AI ke HTML yang elegan
+        function formatAiResponse(text) {
+            if (!text) return "";
+            
+            // Konversi baris baru menjadi tag paragraf atau line break
+            let html = text
+                .replace(/\n\n/g, '</div><div class="mt-2.5">')
+                .replace(/\n/g, '<br>');
+
+            // Konversi format markdown bold (**teks**) menjadi strong dengan gaya amber
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-400 font-bold">$1</strong>');
+            
+            // Konversi bullet points sederhana (* atau -) menjadi struktur list yang rapi
+            html = html.replace(/(?:^|<br>)\s*[-*]\s+(.*?)(?=<br>|$)/g, '<div class="flex items-start space-x-2 mt-1 pl-2"><span>•</span><span>$1</span></div>');
+
+            return `<div>${html}</div>`;
+        }
+
+        // Jalankan build kuis saat pertama kali dimuat
+        window.onload = function() {
+            buildQuiz();
+        };
+    </script>
+</body>
+</html>
